@@ -94,7 +94,6 @@ public class ILocalesList<T extends Translation> implements LocalesList<T> {
 		return created;
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public <O extends T> ReferencedLocale<O> createReferencedTranslation(ConfigTypes configType, Locale locale, Class<O> clazz) {
 		WatchRunner.pause();
@@ -118,7 +117,6 @@ public class ILocalesList<T extends Translation> implements LocalesList<T> {
 		return created;
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public <O extends T> ReferencedLocale<O> createReferencedTranslation(ConfigTypes configType, Locale locale, O object) {
 		WatchRunner.pause();
