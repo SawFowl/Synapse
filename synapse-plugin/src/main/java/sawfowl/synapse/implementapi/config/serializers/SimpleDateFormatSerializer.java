@@ -1,4 +1,4 @@
-package sawfowl.synapse.implementapi.config.serializers.synapse;
+package sawfowl.synapse.implementapi.config.serializers;
 
 import java.lang.reflect.Type;
 import java.text.SimpleDateFormat;
