@@ -120,7 +120,9 @@ public interface SynapseBrigadierCommand {
 	}
 
 	/**
-	 * Use it if the command is executed unsuccessfully.
+	 * Use it if the command is executed unsuccessfully.<br>
+	 * If you return this and the team has a cooldown implemented before re‑execution, the cooldown will not be applied to the player.<br>
+	 * When using the economy, this will also refund the money for using the command.
 	 */
 	default int fail() {
 		return 0;
@@ -194,14 +196,16 @@ public interface SynapseBrigadierCommand {
 		}
 
 		/**
-		 * Creating an exception when executing a command.
+		 * Creating an exception when executing a command.<br>
+		 * This is equivalent to {@link SynapseBrigadierCommand#fail} but it immediately passes the message you specified to the executor.
 		 */
 		default CommandException exception(String message) throws CommandException {
 			throw new CommandException(message);
 		}
 
 		/**
-		 * Creating an exception when executing a command.
+		 * Creating an exception when executing a command.<br>
+		 * This is equivalent to {@link SynapseBrigadierCommand#fail} but it immediately passes the message you specified to the executor.
 		 */
 		default CommandException exception(Component message) throws CommandException {
 			throw new CommandException(message);

@@ -396,16 +396,15 @@ public class IBrigadierCommand implements SynapseBrigadierCommand {
 		if(price != null && !Synapse.getInstance().getServiceProvider().get(EconomyService.class).getOrCreateUniqueAccount(player).withdraw(price.getCurrency(), price.getPrice())) {
 			exceptionMoney(player.getEffectiveLocale(), price.getCurrency(), price.getPrice());
 		}
-		int result;
+		int result = 0;
 		try {
 			result = executor.execute(this, context);
-		} catch (CommandException | RuntimeException e) {
-			refund(player, price);
-			throw e;
+		} catch (CommandException e) {
+			player.sendMessage(e.componentMessage());
 		}
 		if(result == 0) {
 			refund(player, price);
-		} else lastUsed.put(player.getUniqueId(), new UsedResult(result, System.currentTimeMillis() / 1000));
+		} else if(settings.getCooldown() > 0) lastUsed.put(player.getUniqueId(), new UsedResult(result, System.currentTimeMillis() / 1000));
 		return result;
 	}
 
