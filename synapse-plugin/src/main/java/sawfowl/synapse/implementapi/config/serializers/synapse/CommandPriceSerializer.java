@@ -10,6 +10,7 @@ import org.spongepowered.configurate.serialize.TypeSerializer;
 
 import sawfowl.synapse.api.commands.settings.CommandPrice;
 import sawfowl.synapse.implementapi.command.settings.ICommandPrice;
+import sawfowl.synapse.implementapi.config.serializers.BigDecimalSerializer;
 
 public final class CommandPriceSerializer implements TypeSerializer<CommandPrice> {
 

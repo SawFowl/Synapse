@@ -1,4 +1,4 @@
-package sawfowl.synapse.implementapi.config.serializers.synapse;
+package sawfowl.synapse.implementapi.config.serializers;
 
 import java.lang.reflect.Type;
 import java.math.BigDecimal;
@@ -27,7 +27,7 @@ public class BigDecimalSerializer implements TypeSerializer<BigDecimal> {
 	 * Reads the number from its text, not through {@code double}, so money keeps every digit.
 	 * Numbers written as strings are accepted too.
 	 */
-	static BigDecimal read(ConfigurationNode node) throws SerializationException {
+	public static BigDecimal read(ConfigurationNode node) throws SerializationException {
 		String string = node.getString();
 		if(string == null || string.isBlank()) return BigDecimal.ZERO;
 		try {
@@ -40,7 +40,7 @@ public class BigDecimalSerializer implements TypeSerializer<BigDecimal> {
 	/**
 	 * Writes a plain number while {@code double} holds it exactly (the old format), otherwise a string.
 	 */
-	static void write(@Nullable BigDecimal value, ConfigurationNode node) throws SerializationException {
+	public static void write(@Nullable BigDecimal value, ConfigurationNode node) throws SerializationException {
 		if(value == null) {
 			node.raw(null);
 			return;
