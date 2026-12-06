@@ -34,6 +34,7 @@ public class IReferencedConfig<T, N extends ConfigurationNode> extends IConfig i
 		this.clazz = clazz;
 		load();
 		if(!getPath().toFile().exists()) save();
+		removeOther();
 	}
 
 	@SuppressWarnings("unchecked")
@@ -43,6 +44,7 @@ public class IReferencedConfig<T, N extends ConfigurationNode> extends IConfig i
 		this.clazz = (Class<T>) object.getClass();
 		load();
 		if(!getPath().toFile().exists()) save(object);
+		removeOther();
 	}
 
 	@SuppressWarnings("unchecked")
@@ -123,6 +125,10 @@ public class IReferencedConfig<T, N extends ConfigurationNode> extends IConfig i
 	@Override
 	public boolean hasReferenced() {
 		return true;
+	}
+
+	Class<T> getConfigClassType() {
+		return clazz;
 	}
 
 }

@@ -1,5 +1,6 @@
 package sawfowl.synapse.implementapi.config;
 
+import java.io.File;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
@@ -141,6 +142,7 @@ public class IConfig implements Config {
 		} catch (ConfigurateException e) {
 			e.printStackTrace();
 		}
+		removeOther();
 		return (C) this;
 	}
 
@@ -159,12 +161,37 @@ public class IConfig implements Config {
 		return IConfigurationService.getInstance().createConfigLoader(path, type, serializers);
 	}
 
-	protected String getName() {
-		return name;
+	@SuppressWarnings("unchecked")
+	protected void removeOther() {
+		for(var file : path.getParent().toFile().listFiles()) {
+			if(file.getName().contains(name) && !file.getName().contains(type.toString())) {
+				var old = IConfigurationService.getInstance().createConfigLoader(file.toPath(), ConfigTypes.getTypeByExtension(ConfigTypes.getExtension(file.getName())), serializers);
+				try {
+					var root = old.load();
+					if(this instanceof IReferencedConfig referenced) {
+						updateFromOldReferenced(file, old, referenced);
+					} else loader.save(root);;
+				} catch (ConfigurateException e) {
+					e.printStackTrace();
+				} finally {
+					if(!file.delete()) file.deleteOnExit();
+				}
+			}
+		}
 	}
 
-	public TypeSerializerCollection getSerializers() {
-		return serializers;
+	private <T> void updateFromOldReferenced(File file, ConfigurationLoader<ConfigurationNode> old, IReferencedConfig<T, ConfigurationNode> current) {
+		try {
+			var configurationReference = old.loadToReference();
+			var valueReference = configurationReference.referenceTo(current.getConfigClassType());
+			current.getValueReference().setAndSave(valueReference.get());
+		} catch (ConfigurateException e) {
+			// ignore
+		}
+	}
+
+	protected String getName() {
+		return name;
 	}
 
 }
