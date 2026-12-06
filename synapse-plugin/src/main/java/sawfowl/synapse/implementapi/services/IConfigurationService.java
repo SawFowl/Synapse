@@ -47,7 +47,6 @@ import sawfowl.synapse.implementapi.config.builders.IReferencedBuilder;
 import sawfowl.synapse.implementapi.config.builders.IReferencedVirtualBuilder;
 import sawfowl.synapse.implementapi.config.builders.IVirtualConfigBuilder;
 import sawfowl.synapse.implementapi.config.loaders.TomlConfigurationLoader;
-import sawfowl.synapse.implementapi.config.serializers.SimpleDateFormatSerializer;
 import sawfowl.synapse.implementapi.config.serializers.json.JsonArraySerializer;
 import sawfowl.synapse.implementapi.config.serializers.json.JsonElementSerializer;
 import sawfowl.synapse.implementapi.config.serializers.json.JsonObjectSerializer;
@@ -57,6 +56,7 @@ import sawfowl.synapse.implementapi.config.serializers.synapse.CommandPriceSeria
 import sawfowl.synapse.implementapi.config.serializers.synapse.CommandSettingsSerializer;
 import sawfowl.synapse.implementapi.config.serializers.synapse.ConfigTypeSerializer;
 import sawfowl.synapse.implementapi.config.serializers.synapse.ResourceKeySerializer;
+import sawfowl.synapse.implementapi.config.serializers.synapse.SimpleDateFormatSerializer;
 
 public class IConfigurationService implements ConfigurationService {
 
