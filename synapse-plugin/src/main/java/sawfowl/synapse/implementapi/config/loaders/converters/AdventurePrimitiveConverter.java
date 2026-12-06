@@ -68,8 +68,8 @@ public final class AdventurePrimitiveConverter {
 			map.put("action", clickEvent.action().toString());
 			
 			Object payload = clickEvent.payload();
-			if(payload instanceof Component) {
-				map.put("value", GsonComponentSerializer.gson().serialize((Component) payload));
+			if(payload instanceof Component component) {
+				map.put("value", GsonComponentSerializer.gson().serialize(component));
 			} else {
 				map.put("value", payload.toString());
 			}
@@ -85,8 +85,8 @@ public final class AdventurePrimitiveConverter {
 			map.put("action", hoverEvent.action().toString());
 			
 			Object content = hoverEvent.value();
-			if(content instanceof Component) {
-				map.put("value", GsonComponentSerializer.gson().serialize((Component) content));
+			if(content instanceof Component component) {
+				map.put("value", GsonComponentSerializer.gson().serialize(component));
 			} else {
 				map.put("value", content.toString());
 			}
